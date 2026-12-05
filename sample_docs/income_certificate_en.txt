@@ -1,0 +1,8 @@
+SAMPLE - Income Certificate Guidelines (Revenue Department)
+This is sample content for development and testing. It is not an official government source.
+
+Eligibility: Any resident of the state may apply for an income certificate for themselves or their family.
+Required documents: Proof of identity, proof of address, and a self-declaration of annual family income.
+Processing time: Applications are processed within 15 working days in this sample.
+Validity: The certificate is valid for 12 months from the date of issue.
+Fee: No fee is charged in this sample.

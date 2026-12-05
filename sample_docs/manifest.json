@@ -1,0 +1,8 @@
+[
+  {"file": "income_certificate_en.txt", "title": "Income Certificate Guidelines (SAMPLE)", "department": "Revenue Department", "service_code": "income_certificate", "language": "en"},
+  {"file": "income_certificate_te.txt", "title": "ఆదాయ ధృవీకరణ పత్రం మార్గదర్శకాలు (నమూనా)", "department": "Revenue Department", "service_code": "income_certificate", "language": "te"},
+  {"file": "new_ration_card_en.docx", "title": "New Ration Card Guidelines (SAMPLE)", "department": "Civil Supplies Department", "service_code": "new_ration_card", "language": "en"},
+  {"file": "new_ration_card_te.txt", "title": "కొత్త రేషన్ కార్డు మార్గదర్శకాలు (నమూనా)", "department": "Civil Supplies Department", "service_code": "new_ration_card", "language": "te"},
+  {"file": "birth_certificate_en.pdf", "title": "Birth Registration Guidelines (SAMPLE)", "department": "Municipal Administration", "service_code": "birth_certificate", "language": "en"},
+  {"file": "birth_certificate_te.txt", "title": "జనన నమోదు మార్గదర్శకాలు (నమూనా)", "department": "Municipal Administration", "service_code": "birth_certificate", "language": "te"}
+]

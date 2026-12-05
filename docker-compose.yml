@@ -1,0 +1,28 @@
+# Runs PostgreSQL and the app (API and web app together):
+#   JWT_SECRET=some-long-random-text SEED_ADMIN_PASSWORD=pick-a-password docker compose up --build
+# Then open http://localhost:8000   Admin sign-in: admin@example.gov and your SEED_ADMIN_PASSWORD
+services:
+  db:
+    image: postgres:16
+    environment: { POSTGRES_USER: citizen, POSTGRES_PASSWORD: citizen, POSTGRES_DB: citizen_assistant }
+    volumes: [dbdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U citizen"], interval: 3s, retries: 20 }
+  app:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      ENVIRONMENT: demo
+      DATABASE_URL: postgresql://citizen:citizen@db:5432/citizen_assistant
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET to a long random text}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:?set SEED_ADMIN_PASSWORD, the admin sign-in password}
+      AUTH_MODE: password
+      AUTO_LOAD_SAMPLES: "true"
+      UPLOAD_DIR: /data/uploads
+      CHROMA_DIR: /data/chroma
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-hashing}
+      LLM_PROVIDER: ${LLM_PROVIDER:-extractive}
+      WEBHOOK_SECRET: ${WEBHOOK_SECRET:-}
+    volumes: [appdata:/data]
+    ports: ["8000:8000"]
+volumes: { dbdata: {}, appdata: {} }
